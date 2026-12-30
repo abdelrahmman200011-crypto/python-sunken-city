@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدينة بايثون الغرقانة</title>
+<meta name="description" content="لعبة قصة عربي بتعلّم بايثون وحل المشاكل: 45 قضية بكود بايثون حقيقي ومرجع قابل للتجربة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a href="#map" id="home"><h1>مدينة بايثون الغرقانة</h1></a>
+  <nav><a href="#map">الخريطة</a><a href="#book">كتاب المنارة</a></nav>
+  <p id="purse"></p>
+  <button id="mute" class="plain"></button>
+</header>
+<section id="stage"><canvas id="view" role="img" tabindex="-1" aria-label="المدينة الغرقانة"></canvas><div id="spots"></div><button id="skip">سيب المطاردة</button></section>
+
+<main id="mapView">
+  <section id="story"><h2 id="dName"></h2><p id="dTopic"></p><p id="dIntro"></p><blockquote id="dPage"></blockquote><div class="bar"><button id="chase">المطاردة</button><a id="dBook" class="plain">مرجع الحي</a></div><p id="dBest"></p></section>
+  <section id="caseBox"><h2>القضايا</h2><ol id="cases"></ol></section>
+</main>
+
+<main id="caseView" hidden>
+  <section id="think">
+    <a href="#map" id="back"></a>
+    <h2 id="cTitle"></h2>
+    <p id="cAsk"></p>
+    <h3>فكّر الأول: دوس الخطوات بالترتيب</h3>
+    <ol id="plan"></ol><div id="pool"></div><p id="planSay" role="status"></p>
+    <div id="hints"></div>
+    <div class="bar"><button id="hint" class="plain"></button><button id="give" class="plain" hidden></button></div>
+  </section>
+  <section id="work">
+    <div id="editor" dir="ltr"><div id="nums" aria-hidden="true"></div><div id="pane"><div id="mark" hidden></div><pre id="paint" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-label="محرر بايثون. Tab بتعمل مسافات، وEscape وبعدها Tab بتخرج."></textarea></div></div>
+    <div id="keys" dir="ltr"></div>
+    <div class="bar"><button id="run">شغّل الآلة</button><button id="step" class="light">خطوة بخطوة</button><button id="reset" class="plain">ابدأ من جديد</button></div>
+    <p id="py" role="status"></p>
+    <div id="debug" hidden><div class="bar"><button id="prev" class="light">اللي قبلها</button><button id="nextStep" class="light">اللي بعدها</button><span id="stepNo"></span><button id="closeDebug" class="plain">اقفل</button></div><p id="stepTest" dir="ltr"></p><table dir="ltr"><tbody id="vars"></tbody></table></div>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="results"></div>
+  </section>
+</main>
+
+<main id="bookView" hidden>
+  <section id="lab"><h2>كتاب المنارة</h2><p>كل الميثودز بأمثلة شغالة. دوس «جرّب» على أي مثال، غيّر فيه وشغّله.</p>
+    <textarea id="labCode" dir="ltr" spellcheck="false" autocapitalize="off" aria-label="كود للتجربة">"deep sea".title()</textarea>
+    <div class="bar"><button id="labRun">شغّل</button><span id="found"></span></div><pre id="labOut" dir="ltr"></pre></section>
+  <section id="ref"><div class="find"><input id="search" type="search" placeholder="دوّر: split، ترتيب، وراثة…" aria-label="دوّر في المرجع"><div id="tabs"></div></div><div id="entries"></div></section>
+</main>
+
+<dialog id="win"><h2 id="wTitle"></h2><ul id="stars"></ul><blockquote id="wPage" hidden></blockquote><details><summary>قارن بالحل النموذجي</summary><pre id="model" dir="ltr"></pre></details><div class="bar"><button id="go"></button><button id="stay" class="plain">خليني هنا</button></div></dialog>
+<dialog id="caught"><h2 id="caughtTitle"></h2><p id="score"></p><div class="bar"><button id="retry">المطاردة تاني</button><button id="leave" class="plain">الخريطة</button></div></dialog>
+
+<script src="data.js"></script>
+<script src="draw.js"></script>
+<script src="chase.js"></script>
+<script src="ui.js"></script>
+<script src="py/pyodide.js"></script>
+<script src="python.js"></script>
+</body>
+</html>

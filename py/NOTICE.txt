@@ -1,0 +1,3 @@
+Pyodide 314.0.8 (CPython compiled to WebAssembly), unmodified, from https://www.npmjs.com/package/pyodide
+License: MPL-2.0, https://github.com/pyodide/pyodide/blob/main/LICENSE
+CPython: PSF License, https://docs.python.org/3/license.html
