@@ -97,9 +97,9 @@ $('give').onclick = () => { save.hints[cur.id] = 2; if (save.paid) delete save.p
 let sure = 0;
 $('reset').onclick = () => { if (busy) return; if (Date.now() - sure > 4000) { sure = Date.now(); $('reset').textContent = 'الكود هيتمسح. دوس تاني للتأكيد'; return; } sure = 0; $('reset').textContent = 'ابدأ من جديد'; code.value = cur.start; changed(); };
 function pyStatus() {
-  const m = Py_state(); $('py').textContent = m; for (const id of ['run', 'step', 'labRun']) $(id).disabled = !!m || busy;
+  const m = Py_state(); $('py').textContent = m; if (typeof Py !== 'undefined' && Py.failed && !location.hostname.endsWith('github.io')) { const l = el('a', ' العب النسخة الشغالة من هنا'); l.href = 'https://abdelrahmman200011-crypto.github.io/python-sunken-city/'; l.target = '_blank'; l.rel = 'noopener'; $('py').append(l); } for (const id of ['run', 'step', 'labRun']) $(id).disabled = !!m || busy;
 }
-function Py_state() { return typeof Py === 'undefined' || (!Py.api && !Py.failed) ? 'بايثون بيتحمّل، أول مرة بس (حوالي 13 ميجا). اقرا المسألة ورتّب خطتك.' : Py.failed ? 'بايثون ماتحمّلش. اعمل تحديث للصفحة. ' + Py.failed : ''; }
+function Py_state() { return typeof Py === 'undefined' || (!Py.api && !Py.failed) ? 'بايثون بيتحمّل، أول مرة بس (حوالي 13 ميجا). اقرا المسألة ورتّب خطتك.' : Py.failed ? 'بايثون ماتحمّلش هنا. جرّب تحديث الصفحة.' : ''; }
 
 const ERR = {
   TooLong: ['الكود مش بيخلص', 'فيه تكرار شرطه عمره ما بيبقى غلط، أو الحل بطيء جدًا. اتأكد إن المتغير بيتغيّر جوه الـwhile.'],
